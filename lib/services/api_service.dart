@@ -1,5 +1,4 @@
 import 'dart:convert';
-
 import 'package:http/http.dart' as http;
 import 'package:movies_starter/constants/api_constants.dart';
 import 'package:movies_starter/main.dart';
@@ -28,7 +27,7 @@ class ApiService {
 
       final List<MovieModel> movieModels = moviesList.map((movie) => MovieModel.fromJson(movie)).toList();
 
-      appBrain.movies = movieModels;
+      appBrain.movies.value = movieModels;
       print("movies: $moviesList");
 
     }

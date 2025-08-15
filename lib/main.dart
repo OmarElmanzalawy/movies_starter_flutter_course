@@ -14,10 +14,22 @@ class MainApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      theme: ThemeData.dark(),
-      debugShowCheckedModeBanner: false,
-      home: MoviesScreen()
+    return ValueListenableBuilder(
+      valueListenable: appBrain.isDark,
+      builder:(context, value, child) {
+        return MaterialApp(
+        theme: appBrain.isDark.value ? ThemeData.dark().copyWith(
+          colorScheme: ColorScheme.dark(surface: Colors.grey.shade900)
+        )  : 
+        ThemeData.light().copyWith(
+          colorScheme: ColorScheme.light(
+            surface: Colors.grey.shade300
+          )
+        ),
+        debugShowCheckedModeBanner: false,
+        home: MoviesScreen()
+      );
+      } 
     );
   }
 }

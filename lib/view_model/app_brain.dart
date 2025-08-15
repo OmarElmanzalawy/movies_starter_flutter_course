@@ -1,7 +1,9 @@
+import 'package:flutter/widgets.dart';
 import 'package:movies_starter/models/movie_model.dart';
 
 class AppBrain {
 
-  List<MovieModel> movies = [];
+  ValueNotifier<List<MovieModel>> movies = ValueNotifier([]);
+  ValueNotifier<bool> isDark = ValueNotifier(true);
 
 }

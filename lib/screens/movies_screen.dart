@@ -14,13 +14,11 @@ class _MoviesScreenState extends State<MoviesScreen> {
 
   void loadMovies()async{
     await ApiService.sendRequest();
-    setState(() {
-      
-    });
   }
 
   @override
   void initState() {
+    // loadMovies();
     loadMovies();
     // ApiService.sendRequest();
     super.initState();
@@ -30,26 +28,35 @@ class _MoviesScreenState extends State<MoviesScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
+        // backgroundColor: Colors.white,
         title: Text("Popular Movies"),
         centerTitle: false,
         actions: [
           IconButton(icon: Icon(Icons.favorite,), onPressed: () {
             
           },),
-           IconButton(icon: Icon(Icons.dark_mode,), onPressed: () {
-            
+           IconButton(icon: Icon(
+            appBrain.isDark.value ?
+            Icons.dark_mode : Icons.light_mode
+            ), onPressed: () {
+              appBrain.isDark.value = !appBrain.isDark.value;
           },),
         ],
       ),
         body: Column(
           children: [
             Expanded(
-              child: ListView.builder(
-                itemCount: appBrain.movies.length,
-                itemBuilder:(context, index) {
-                  return MovieCard(model: appBrain.movies[index],);
-                },
-                ),
+              child: ValueListenableBuilder(
+                valueListenable: appBrain.movies,
+                builder:(context, value, child) {
+                  return ListView.builder(
+                  itemCount: appBrain.movies.value.length,
+                  itemBuilder:(context, index) {
+                    return MovieCard(model: appBrain.movies.value[index],);
+                  },
+                  );
+                } 
+              ),
             )
             
           ],

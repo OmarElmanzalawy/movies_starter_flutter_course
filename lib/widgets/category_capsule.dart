@@ -11,7 +11,7 @@ class CategoryCapsule extends StatelessWidget {
       padding: EdgeInsets.symmetric(horizontal: 8, vertical:  8),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(15),
-        color: Colors.grey.shade900 
+        color: Theme.of(context).colorScheme.surface 
       ),
       child: Text(title,style: TextStyle(fontSize: 14,fontWeight: FontWeight.w500),),
     );
