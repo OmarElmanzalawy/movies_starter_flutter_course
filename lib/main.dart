@@ -5,7 +5,10 @@ import 'package:movies_starter/view_model/app_brain.dart';
 //global scope
 final appBrain = AppBrain();
 
-void main() {
+void main() async{
+  //Make sure that flutter is initialized
+  WidgetsFlutterBinding.ensureInitialized();
+  await appBrain.initialize();
   runApp(const MainApp());
 }
 

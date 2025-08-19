@@ -8,7 +8,7 @@ class MovieModel {
   final String? overview;
   final double? popularity;
   final String? posterPath;
-  // final List<int>? genreIds;
+  final List? genreIds;
   final String? releaseDate;
   final double? voteAverage;
   final int? voteCount;
@@ -22,7 +22,7 @@ class MovieModel {
     this.overview,
     this.popularity,
     this.posterPath,
-    // this.genreIds,
+    this.genreIds,
     this.releaseDate,
     this.voteAverage,
     this.voteCount,
@@ -41,6 +41,7 @@ class MovieModel {
       releaseDate: json['release_date'],
       voteAverage: json['vote_average'],
       voteCount: json['vote_count'],
+      genreIds: json['genre_ids'],
     );
   }
 
